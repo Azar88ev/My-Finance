@@ -1,46 +1,60 @@
-# My Finance – Personal Finance PWA
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0F1115" />
+  <meta name="description" content="Personal Finance Tracker - Income, Expenses, Debts & Savings" />
+  <link rel="manifest" href="manifest.json" />
+  <title>My Finance</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="app-header" id="app-header">
+      <h1 id="page-title">My Finance</h1>
+      <button class="icon-btn" id="header-action" style="display:none;">+</button>
+    </header>
 
-A free, private, offline-first personal finance tracker designed for iPhone.
+    <!-- Main Content -->
+    <main id="main-content">
+      <!-- Screens will be injected here -->
+    </main>
 
-## Features
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="nav-item active" data-screen="dashboard">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" data-screen="expenses">
+        <span class="nav-icon">💸</span>
+        <span class="nav-label">Expenses</span>
+      </button>
+      <button class="nav-item" data-screen="debts">
+        <span class="nav-icon">💳</span>
+        <span class="nav-label">Debts</span>
+      </button>
+      <button class="nav-item" data-screen="savings">
+        <span class="nav-icon">🎯</span>
+        <span class="nav-label">Savings</span>
+      </button>
+      <button class="nav-item" data-screen="more">
+        <span class="nav-icon">☰</span>
+        <span class="nav-label">More</span>
+      </button>
+    </nav>
+  </div>
 
-- **Dashboard** – Monthly income, expenses, available cash, outstanding debts, upcoming payments
-- **Income** – Track salary and other sources
-- **Expenses** – Categorized spending (Food, Groceries, Rent, Transport, Shopping, Family, etc.)
-- **Debts** – Credit cards, loans, Tabby + Personal debts (I owe / Owed to me)
-- **Savings** – Emergency fund + custom goals with progress
-- **Reports** – Monthly overview and category breakdown
-- **All data stays on your device** – No account, no server, completely free
+  <!-- Modal Container -->
+  <div id="modal-root"></div>
 
-## How to Use on iPhone
-
-### Option 1 – Quick Test (Temporary)
-1. Upload the folder to any free static host (Netlify Drop, GitHub Pages, Cloudflare Pages, etc.)
-2. Open the link in Safari on your iPhone
-3. Tap the Share button → **Add to Home Screen**
-4. Open it from your Home Screen like a normal app
-
-### Option 2 – GitHub Pages (Recommended & Free)
-1. Create a new GitHub repository
-2. Upload all files from this folder
-3. Go to Settings → Pages → Deploy from main branch
-4. Open the generated URL in Safari and “Add to Home Screen”
-
-### Option 3 – Local (Computer only)
-Open `index.html` in a browser (Chrome/Edge recommended for testing).  
-Note: Some features work best when served over HTTPS or localhost.
-
-## Icons
-The `icons` folder is currently empty.  
-For a complete PWA experience, add two PNG icons:
-- `icon-192.png` (192×192)
-- `icon-512.png` (512×512)
-
-You can create them easily at https://favicon.io or any icon generator.
-
-## Data Privacy
-Everything is stored in your browser’s IndexedDB.  
-No data leaves your phone unless you use the “Export Data” feature.
-
-## Currency
-Currently set to **AED**. You can change the currency display later if needed.
+  <script src="db.js"></script>
+  <script src="utils.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
